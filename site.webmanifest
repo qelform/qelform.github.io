@@ -1,0 +1,13 @@
+{
+  "name": "Nerqeth × qelform",
+  "short_name": "qelform",
+  "description": "Digital toolkits for solo creators.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "icons": [
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
