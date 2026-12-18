@@ -563,35 +563,7 @@ p { margin: 0; }
 }
 .card:hover .card__media img { transform: scale(1.035); }
 
-.card__index {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--fg);
-  background: rgba(11, 15, 20, 0.72);
-  border: 1px solid rgba(245, 242, 235, 0.16);
-  border-radius: 999px;
-  padding: 4px 9px;
-  backdrop-filter: blur(6px);
-}
 
-.card__badge {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #0b0f14;
-  background: var(--amber);
-  border-radius: 999px;
-  padding: 4px 9px;
-  font-weight: 600;
-}
 
 .card__body {
   display: flex;
