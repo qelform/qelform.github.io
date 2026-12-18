@@ -31,21 +31,34 @@ _build/               generators (not needed to serve the site)
 Target: `https://qelform.github.io` — the repo **must** be named exactly
 `qelform/qelform.github.io` for the root domain to work.
 
+The folder is already a git repository with one commit on `main`. Deploy with:
+
+```bash
+bash products/nerqeth-site/_build/deploy.sh
+```
+
+or step by step:
+
 ```bash
 cd products/nerqeth-site
-git init -b main
-git add -A
-git commit -m "Nerqeth × qelform — official site"
+gh repo create qelform/qelform.github.io --public \
+  --description "Nerqeth × qelform — digital toolkits for solo creators" \
+  --homepage "https://litt.ly/nerqeth"
 git remote add origin https://github.com/qelform/qelform.github.io.git
 git push -u origin main
-
-# Pages: main branch, repo root
 gh api -X POST repos/qelform/qelform.github.io/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
 The site is plain HTML, so GitHub Pages needs no build action; `.nojekyll` stops
 Jekyll from touching the files.
+
+**Status 2026-12-18:** the repo could not be created from this environment — the
+GitHub App is installed on the existing repository only and repository creation
+returns `403 Resource not accessible by integration`. Push access itself works,
+so the steps above complete the deployment once the repo exists (created by the
+account owner, or after the App is installed for all repositories at
+<https://github.com/apps/pickle/installations/new>).
 
 ## Updating
 
@@ -68,3 +81,14 @@ Jekyll from touching the files.
   (Gumroad, Payhip, Whop).
 - Fonts are self-hosted to keep the page free of third-party requests; the OFL
   license text ships beside them in `assets/fonts/OFL.txt`.
+- The `.ttf` sources under `_build/` are git-ignored (1.2 MB, only needed to
+  regenerate images). Fetch them again if needed:
+
+```bash
+cd _build
+for f in "ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf" \
+         "ofl/inter/Inter%5Bopsz,wght%5D.ttf" \
+         "ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"; do
+  curl -sSLO "https://raw.githubusercontent.com/google/fonts/main/$f"
+done
+```

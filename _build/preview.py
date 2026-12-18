@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '_build' / 'preview'
 OUT.mkdir(parents=True, exist_ok=True)
-PORT = 8833
+PORT = 8861
 
 
 def serve():
