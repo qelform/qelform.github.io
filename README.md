@@ -1,6 +1,6 @@
 # Nerqeth × qelform — official site
 
-Static site for `https://qelform.github.io` — the hub for the seven qelform products,
+Static site for `https://qelform.github.io` — the hub for the eight qelform products,
 the YouTube Shorts, every channel, and the license/terms text.
 
 No build step, no framework, no external requests. Drop the folder on any static host
@@ -14,7 +14,7 @@ index.html            the whole page (hero, catalog, shorts, channels, terms)
 styles.css            all styles (dark editorial theme, responsive)
 app.js               catalog filter + scroll reveals, ~2 KB, no dependencies
 assets/
-  covers/             7 product covers, WebP at 1280 and 640 wide (18–60 KB each)
+  covers/             8 product covers, WebP at 1280 and 640 wide (18–60 KB each)
   shorts/             YouTube thumbnails, WebP at 800 and 400 wide
   fonts/              self-hosted Inter, Space Grotesk, JetBrains Mono (latin subsets) + OFL.txt
   favicon.svg         32 px-safe brand mark
