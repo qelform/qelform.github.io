@@ -53,12 +53,13 @@ gh api -X POST repos/qelform/qelform.github.io/pages \
 The site is plain HTML, so GitHub Pages needs no build action; `.nojekyll` stops
 Jekyll from touching the files.
 
-**Status 2026-12-18:** the repo could not be created from this environment — the
-GitHub App is installed on the existing repository only and repository creation
-returns `403 Resource not accessible by integration`. Push access itself works,
-so the steps above complete the deployment once the repo exists (created by the
-account owner, or after the App is installed for all repositories at
-<https://github.com/apps/pickle/installations/new>).
+**Status 2026-12-18 (live):** the repository `qelform/qelform.github.io` was
+created (public, empty) and the Pickle GitHub App was granted access to it, so
+`main` pushes work. Pages is enabled on branch `main`, `/` (root) and the site
+is live at <https://qelform.github.io/> (HTTP 200 verified 2026-12-18).
+Note: the App token cannot call the Pages API (`403 Resource not accessible by
+integration`), so enabling Pages for a brand-new repo is a one-time GitHub web
+step (Settings → Pages → Deploy from a branch → `main` / `/`).
 
 ## Updating
 
