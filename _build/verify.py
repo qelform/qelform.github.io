@@ -83,7 +83,7 @@ print('== json-ld')
 m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
 ld = json.loads(m.group(1))
 items = [n for n in ld['@graph'] if n.get('@type') == 'ItemList'][0]['itemListElement']
-check(len(items) == 8, f'JSON-LD lists 8 products (found {len(items)})')
+check(len(items) == 9, f'JSON-LD lists 9 products (found {len(items)})')
 for it in items:
     offer = it['item']['offers']
     check(offer['url'].startswith('https://qelform.gumroad.com/l/'), f"offer url {offer['url']}")
@@ -96,7 +96,7 @@ for chunk in chunks:
     cat = chunk.split('"', 1)[0]
     body = chunk.split('\n    </ul>')[0]
     cards.append((cat, body))
-check(len(cards) == 8, f'8 cards in the grid (found {len(cards)})')
+check(len(cards) == 9, f'9 cards in the grid (found {len(cards)})')
 counts = {}
 for cat, body in cards:
     counts[cat] = counts.get(cat, 0) + 1
@@ -105,10 +105,10 @@ for cat, body in cards:
     check('payhip.com/b/' in body, 'card has a Payhip link')
     check('whop.com/qelform/' in body, 'card has a Whop link')
 print('   category counts:', counts)
-for label, n in [('workflows', 3), ('video', 3), ('visual', 2)]:
+for label, n in [('workflows', 3), ('video', 3), ('visual', 2), ('web', 1)]:
     check(counts.get(label) == n, f'{label} count is {n}')
-check('All <span class="filter__count" aria-hidden="true">08</span>' in html, 'filter count for All is 08')
-for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '03'), ('Visual Systems', '02')]:
+check('All <span class="filter__count" aria-hidden="true">09</span>' in html, 'filter count for All is 09')
+for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '03'), ('Visual Systems', '02'), ('Web Templates', '01')]:
     check(f'{label} <span class="filter__count" aria-hidden="true">{n}</span>' in html,
           f'filter count for {label} is {n}')
 
