@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nerqeth × qelform — Digital toolkits for solo creators</title>
-<meta name="description" content="Ten toolkits for solo creators: prompts, visual styles, LUTs, Lightroom presets, security kit, SVG brand marks, a link-in-bio kit and free LUT &amp; thumbnail kits.">
+<meta name="description" content="Eleven toolkits for solo creators: prompts, visual styles, LUTs, Lightroom presets, security kit, SVG marks, link-in-bio HTML, an Obsidian vault and free kits.">
 <link rel="canonical" href="https://qelform.github.io/">
 <meta name="theme-color" content="#0b0f14">
 <meta name="color-scheme" content="dark">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nerqeth × qelform">
 <meta property="og:title" content="Nerqeth × qelform — Digital toolkits for solo creators">
-<meta property="og:description" content="Prompt libraries, a visual style system, cinematic LUTs, Lightroom presets, a pre-launch security kit, a brand mark kit, a link-in-bio HTML kit, a free signature LUT starter and a free thumbnail & hook kit. Ten products, three stores, one place to start.">
+<meta property="og:description" content="Prompt libraries, a visual style system, cinematic LUTs, Lightroom presets, a pre-launch security kit, a brand mark kit, a link-in-bio HTML kit, an Obsidian vault, a free signature LUT starter and a free thumbnail & hook kit. Eleven products, three stores, one place to start.">
 <meta property="og:url" content="https://qelform.github.io/">
 <meta property="og:image" content="https://qelform.github.io/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta name="twitter:site" content="@nerqeth">
 <meta name="twitter:creator" content="@nerqeth">
 <meta name="twitter:title" content="Nerqeth × qelform — Digital toolkits for solo creators">
-<meta name="twitter:description" content="Prompt libraries, a visual style system, cinematic LUTs, Lightroom presets, a pre-launch security kit, a brand mark kit, a link-in-bio HTML kit, a free signature LUT starter and a free thumbnail & hook kit. Ten products, three stores, one place to start.">
+<meta name="twitter:description" content="Prompt libraries, a visual style system, cinematic LUTs, Lightroom presets, a pre-launch security kit, a brand mark kit, a link-in-bio HTML kit, an Obsidian vault, a free signature LUT starter and a free thumbnail & hook kit. Eleven products, three stores, one place to start.">
 <meta name="twitter:image" content="https://qelform.github.io/assets/og-cover.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -72,7 +72,7 @@
       "@type": "ItemList",
       "@id": "https://qelform.github.io/#catalog",
       "name": "qelform catalog",
-      "numberOfItems": 10,
+      "numberOfItems": 11,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -197,6 +197,19 @@
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://qelform.gumroad.com/l/signature-lut-starter" }
           }
         }
+,
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Product",
+            "name": "The Solo Creator Obsidian Vault",
+            "description": "16 Markdown templates, 4 Canvas boards and pre-wired settings for a solo creator's Obsidian vault: inbox, content pipeline, projects, offers, reviews and guides.",
+            "image": "https://qelform.github.io/assets/covers/obsidian-1280.webp",
+            "brand": { "@type": "Brand", "name": "qelform" },
+            "offers": { "@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://qelform.gumroad.com/l/obsidian-creator-vault" }
+          }
+        }
       ]
     }
   ]
@@ -238,7 +251,7 @@
         <h1 id="hero-title">The <span class="nb">one-person</span> studio, <em>fully equipped.</em></h1>
         <p class="hero__lead">
           Prompt libraries, a visual style system, cinematic looks, a pre-launch
-          security pass, a brand mark kit, a link-in-bio HTML kit, a free signature LUT starter and a free thumbnail & hook kit — ten products
+          security pass, a brand mark kit, a link-in-bio HTML kit, an Obsidian vault, a free signature LUT starter and a free thumbnail & hook kit — eleven products
           for people who build alone and still want the work to look deliberate.
         </p>
         <div class="hero__cta">
@@ -288,7 +301,7 @@
     <div class="section-head">
       <div>
         <span class="section-head__index">01 — Catalog</span>
-        <h2 id="catalog-title">Ten tools, one stack.</h2>
+        <h2 id="catalog-title">Eleven tools, one stack.</h2>
       </div>
       <p class="section-head__note">
         Every product is a <strong>one-time purchase of plain files</strong> — prompts, presets,
@@ -299,7 +312,7 @@
 
     <div class="filters" role="group" aria-label="Filter the catalog by category">
       <button class="filter" type="button" data-filter="all" aria-pressed="true">
-        All <span class="filter__count" aria-hidden="true">10</span>
+        All <span class="filter__count" aria-hidden="true">11</span>
       </button>
       <button class="filter" type="button" data-filter="workflows" aria-pressed="false">
         Workflows &amp; Security <span class="filter__count" aria-hidden="true">03</span>
@@ -313,7 +326,10 @@
       <button class="filter" type="button" data-filter="web" aria-pressed="false">
         Web Templates <span class="filter__count" aria-hidden="true">01</span>
       </button>
-      <span class="filters__meta" id="filter-status" aria-live="polite">Showing 10 of 10</span>
+      <button class="filter" type="button" data-filter="productivity" aria-pressed="false">
+        Notes &amp; Productivity <span class="filter__count" aria-hidden="true">01</span>
+      </button>
+      <span class="filters__meta" id="filter-status" aria-live="polite">Showing 11 of 11</span>
     </div>
 
     <ul class="catalog-grid" id="catalog-grid">
@@ -669,6 +685,41 @@
         </div>
       </li>
 
+      <li class="card" data-cat="productivity">
+        <div class="card__media">
+          <img src="assets/covers/obsidian-640.webp"
+               srcset="assets/covers/obsidian-640.webp 640w, assets/covers/obsidian-1280.webp 1280w"
+               sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 380px"
+               width="640" height="360" loading="lazy" decoding="async"
+               alt="Cover of The Solo Creator Obsidian Vault: the headline 'Your content. Your projects. One folder.' beside a Home dashboard of the vault.">
+        </div>
+        <div class="card__body">
+          <span class="card__kicker"><span class="card__num">11</span> Notes &amp; Productivity</span>
+          <h3 class="card__title">The Solo Creator Obsidian Vault</h3>
+          <p class="card__desc">
+            One Obsidian vault for a solo business: 16 Markdown templates, 4 Canvas boards and
+            pre-wired settings — an inbox, a content pipeline, projects, offers and four review
+            rhythms that stay current on their own. Zero community plugins.
+          </p>
+          <ul class="card__specs">
+            <li>16 templates</li>
+            <li>4 Canvas boards</li>
+            <li>0 plugins</li>
+          </ul>
+          <div class="card__foot">
+            <p class="card__price"><b>$9</b><span>one-time · instant download</span></p>
+            <div class="card__buy">
+              <a class="btn btn--primary btn--small" href="https://qelform.gumroad.com/l/obsidian-creator-vault" target="_blank" rel="noopener">Buy <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <div class="store-links">
+              <span class="store-links__label">Also on</span>
+              <a href="https://payhip.com/b/ZRG4i" target="_blank" rel="noopener">Payhip</a>
+              <a href="https://whop.com/qelform/the-solo-creator-obsidian-vault/" target="_blank" rel="noopener">Whop</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
     </ul>
 
     <p class="catalog-note">Prices in USD · instant download · no subscription · same files on all three stores</p>
@@ -839,7 +890,7 @@
           <li><a href="https://whop.com/qelform" target="_blank" rel="noopener"><b>Whop</b> <span>whop.com/qelform</span></a></li>
         </ul>
         <p class="stores__note">
-          The same ten products and the same prices on every store. Buy wherever checkout
+          The same eleven products and the same prices on every store. Buy wherever checkout
           is easiest for you.
         </p>
       </aside>
