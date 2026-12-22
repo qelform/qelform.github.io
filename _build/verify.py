@@ -83,7 +83,7 @@ print('== json-ld')
 m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
 ld = json.loads(m.group(1))
 items = [n for n in ld['@graph'] if n.get('@type') == 'ItemList'][0]['itemListElement']
-check(len(items) == 14, f'JSON-LD lists 14 products (found {len(items)})')
+check(len(items) == 15, f'JSON-LD lists 15 products (found {len(items)})')
 for it in items:
     offer = it['item']['offers']
     check(offer['url'].startswith('https://qelform.gumroad.com/l/'), f"offer url {offer['url']}")
@@ -96,7 +96,7 @@ for chunk in chunks:
     cat = chunk.split('"', 1)[0]
     body = chunk.split('\n    </ul>')[0]
     cards.append((cat, body))
-check(len(cards) == 14, f'14 cards in the grid (found {len(cards)})')
+check(len(cards) == 15, f'15 cards in the grid (found {len(cards)})')
 counts = {}
 for cat, body in cards:
     counts[cat] = counts.get(cat, 0) + 1
@@ -105,13 +105,13 @@ for cat, body in cards:
     check('payhip.com/b/' in body, 'card has a Payhip link')
     check('whop.com/qelform/' in body, 'card has a Whop link')
 print('   category counts:', counts)
-for label, n in [('workflows', 3), ('video', 5), ('visual', 2), ('web', 1), ('productivity', 2), ('money', 1)]:
+for label, n in [('workflows', 3), ('video', 5), ('visual', 2), ('web', 1), ('productivity', 2), ('money', 1), ('music', 1)]:
     check(counts.get(label) == n, f'{label} count is {n}')
-check('All <span class="filter__count" aria-hidden="true">14</span>' in html, 'filter count for All is 14')
-for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '05'), ('Visual Systems', '02'), ('Web Templates', '01'), ('Notes &amp; Productivity', '02'), ('Money &amp; Tax', '01')]:
+check('All <span class="filter__count" aria-hidden="true">15</span>' in html, 'filter count for All is 15')
+for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '05'), ('Visual Systems', '02'), ('Web Templates', '01'), ('Notes &amp; Productivity', '02'), ('Money &amp; Tax', '01'), ('Music &amp; Sound', '01')]:
     check(f'{label} <span class="filter__count" aria-hidden="true">{n}</span>' in html,
           f'filter count for {label} is {n}')
-check('Showing 14 of 14' in html, 'filter status starts at Showing 14 of 14')
+check('Showing 15 of 15' in html, 'filter status starts at Showing 15 of 15')
 
 print('== copy rules')
 banned = ['muguenelle', '뮈게넬', 'muguenelle-sys', '@gmail.com', 'gmail.com',
