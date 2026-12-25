@@ -113,6 +113,16 @@ for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '06')
           f'filter count for {label} is {n}')
 check('Showing 22 of 22' in html, 'filter status starts at Showing 22 of 22')
 
+print('== bundle cards')
+bchunks = html.split('<li class="card bundle-card">')[1:]
+check(len(bchunks) == 4, f'4 bundle cards (found {len(bchunks)})')
+for chunk in bchunks:
+    body = chunk.split('<li class="card bundle-card">')[0]
+    check('assets/covers/bundle-' in body, 'bundle card has a cover image')
+    check('qelform.gumroad.com/l/' in body, 'bundle card has a Gumroad link')
+    check('payhip.com/b/' in body, 'bundle card has a Payhip link')
+check('id="bundles"' in html, 'bundles section present')
+
 print('== copy rules')
 banned = ['muguenelle', '뮈게넬', 'muguenelle-sys', '@gmail.com', 'gmail.com',
           'made with ai', 'made with AI', 'ai-generated', 'ai generated',

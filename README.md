@@ -9,7 +9,7 @@ and it runs.
 ## Files
 
 ```
-index.html            the whole page (hero, catalog, shorts, channels, terms)
+index.html            the whole page (hero, catalog, bundles, shorts, channels, terms)
 404.html              not-found page
 styles.css            all styles (dark editorial theme, responsive)
 app.js               catalog filter + scroll reveals, ~2 KB, no dependencies
@@ -71,6 +71,11 @@ step (Settings → Pages → Deploy from a branch → `main` / `/`).
 - **Shorts** → thumbnails live in `assets/shorts/`; the two cards link to
   `youtube.com/shorts/<id>`.
 - **Price or store link change** → update the card and the matching `Offer` in JSON-LD.
+- **Bundles** → the `#bundles` section after the catalog holds four `<li class="card bundle-card">`
+  cards (no `data-cat`, so the catalog filter and its counts ignore them). Gumroad is the
+  main link and Payhip sits in `store-links`. Covers are `assets/covers/bundle-<name>-640/1280.webp`.
+  Change one price → update the card price line, the `$X separately · save $Y (Z%)` line, and
+  the matching Payhip price.
 
 ## Notes
 
