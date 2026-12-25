@@ -1,6 +1,6 @@
 # Nerqeth × qelform — official site
 
-Static site for `https://qelform.github.io` — the hub for the twenty qelform products,
+Static site for `https://qelform.github.io` — the hub for the twenty-one qelform products,
 the YouTube Shorts, every channel, and the license/terms text.
 
 No build step, no framework, no external requests. Drop the folder on any static host
