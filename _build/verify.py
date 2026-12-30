@@ -113,6 +113,14 @@ for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '06')
           f'filter count for {label} is {n}')
 check('Showing 31 of 31' in html, 'filter status starts at Showing 31 of 31')
 
+p31 = html.split('<span class="card__num">31</span>')[1].split('\n      </li>')[0]
+check('10 editable .docx + offline Resume Studio' in p31, 'card 31 names the 10 editable .docx templates')
+check('56 files · 1.2 MB' in p31, 'card 31 states 56 files and 1.2 MB')
+ld31 = json.dumps(items[30], ensure_ascii=False)
+check('editable .docx files for Microsoft Word and Google Docs' in ld31, 'JSON-LD 31 mentions editable .docx for Word and Google Docs')
+check('56 files' in ld31, 'JSON-LD 31 states 56 files')
+check('.docx' in ld31 and '45 files' not in ld31, 'JSON-LD 31 replaces the old 45 files count')
+
 print('== bundle cards')
 bchunks = html.split('<li class="card bundle-card">')[1:]
 check(len(bchunks) == 4, f'4 bundle cards (found {len(bchunks)})')
