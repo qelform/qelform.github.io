@@ -83,7 +83,7 @@ print('== json-ld')
 m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
 ld = json.loads(m.group(1))
 items = [n for n in ld['@graph'] if n.get('@type') == 'ItemList'][0]['itemListElement']
-check(len(items) == 30, f'JSON-LD lists 30 products (found {len(items)})')
+check(len(items) == 31, f'JSON-LD lists 31 products (found {len(items)})')
 for it in items:
     offer = it['item']['offers']
     check(offer['url'].startswith('https://qelform.gumroad.com/l/'), f"offer url {offer['url']}")
@@ -96,7 +96,7 @@ for chunk in chunks:
     cat = chunk.split('"', 1)[0]
     body = chunk.split('\n    </ul>')[0]
     cards.append((cat, body))
-check(len(cards) == 30, f'30 cards in the grid (found {len(cards)})')
+check(len(cards) == 31, f'31 cards in the grid (found {len(cards)})')
 counts = {}
 for cat, body in cards:
     counts[cat] = counts.get(cat, 0) + 1
@@ -105,13 +105,13 @@ for cat, body in cards:
     check('payhip.com/b/' in body, 'card has a Payhip link')
     check('whop.com/qelform/' in body, 'card has a Whop link')
 print('   category counts:', counts)
-for label, n in [('workflows', 3), ('video', 6), ('visual', 2), ('web', 2), ('productivity', 2), ('money', 1), ('music', 1), ('paperwork', 2), ('mockups', 1), ('storyboard', 1), ('brandguide', 1), ('mediakit', 1), ('captions', 2), ('newsletters', 2), ('carousels', 2), ('calendars', 1)]:
+for label, n in [('workflows', 3), ('video', 6), ('visual', 2), ('web', 2), ('productivity', 2), ('money', 1), ('music', 1), ('paperwork', 2), ('mockups', 1), ('storyboard', 1), ('brandguide', 1), ('mediakit', 1), ('captions', 2), ('newsletters', 2), ('carousels', 2), ('calendars', 1), ('career', 1)]:
     check(counts.get(label) == n, f'{label} count is {n}')
-check('All <span class="filter__count" aria-hidden="true">30</span>' in html, 'filter count for All is 30')
-for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '06'), ('Visual Systems', '02'), ('Web Templates', '02'), ('Notes &amp; Productivity', '02'), ('Money &amp; Tax', '01'), ('Music &amp; Sound', '01'), ('Client Paperwork', '02'), ('Device Mockups', '01'), ('Storyboards', '01'), ('Brand Guides', '01'), ('Media Kits', '01'), ('Captions', '02'), ('Newsletters', '02'), ('Carousels', '02'), ('Calendars', '01')]:
+check('All <span class="filter__count" aria-hidden="true">31</span>' in html, 'filter count for All is 31')
+for label, n in [('Workflows &amp; Security', '03'), ('Video &amp; Photo', '06'), ('Visual Systems', '02'), ('Web Templates', '02'), ('Notes &amp; Productivity', '02'), ('Money &amp; Tax', '01'), ('Music &amp; Sound', '01'), ('Client Paperwork', '02'), ('Device Mockups', '01'), ('Storyboards', '01'), ('Brand Guides', '01'), ('Media Kits', '01'), ('Captions', '02'), ('Newsletters', '02'), ('Carousels', '02'), ('Calendars', '01'), ('Career', '01')]:
     check(f'{label} <span class="filter__count" aria-hidden="true">{n}</span>' in html,
           f'filter count for {label} is {n}')
-check('Showing 30 of 30' in html, 'filter status starts at Showing 30 of 30')
+check('Showing 31 of 31' in html, 'filter status starts at Showing 31 of 31')
 
 print('== bundle cards')
 bchunks = html.split('<li class="card bundle-card">')[1:]
